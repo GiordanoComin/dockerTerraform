@@ -9,7 +9,7 @@ resource "aws_instance" "docker_server" {
   key_name = aws_key_pair.key.key_name
   subnet_id                   = module.network.subnet_id
   vpc_security_group_ids      = [module.network.security_group_id]
-  associate_public_ip_address = true # Para você conseguir acessar
+  associate_public_ip_address = true
 
   user_data = <<-EOF
               #!/bin/bash
@@ -18,7 +18,6 @@ resource "aws_instance" "docker_server" {
               systemctl start docker
               systemctl enable docker
               
-              # Roda o Nginx para você testar o acesso pelo navegador
               docker run -d -p 80:80 --name web-server nginx
               EOF
 
